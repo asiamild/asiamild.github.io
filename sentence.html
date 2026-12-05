@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>點一下選整句｜iPhone 選字小幫手</title>
+  <meta name="description" content="在 iPhone Safari 點一下句子，就整句選取並複製。">
+  <style>
+    :root { --bg:#f5f2ec; --card:#fffdf9; --text:#23201d; --muted:#77706a; --line:#e7e0d6; --accent:#2f6f5e; --accent-soft:#e2efe9; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#131416; --card:#1d1f22; --text:#ebe7e1; --muted:#9c968f; --line:#2e3135; --accent:#6fc2a8; --accent-soft:#1a2f29; }
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; line-height:1.7; padding:32px 16px 200px; }
+    .wrap { max-width:640px; margin:0 auto; }
+    a.back { color:var(--muted); text-decoration:none; font-size:14px; }
+    h1 { font-size:26px; margin:12px 0 4px; }
+    .lead { color:var(--muted); margin-bottom:24px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:16px; }
+    h2 { font-size:18px; margin-bottom:10px; }
+    ol { padding-left:1.4em; } li { margin-bottom:10px; }
+    li b { color:var(--accent); }
+    .btn { display:block; width:100%; font-size:17px; font-weight:700; padding:14px; border:0; border-radius:12px; background:var(--accent); color:#fff; margin:6px 0 4px; cursor:pointer; }
+    .btn.ghost { background:var(--accent-soft); color:var(--accent); }
+    .note { font-size:13px; color:var(--muted); }
+    .demo { font-family:"Songti TC","Noto Serif TC",serif; font-size:21px; line-height:1.9; }
+    .demo p { margin-bottom:8px; }
+    textarea { width:100%; height:90px; font-size:12px; font-family:ui-monospace,monospace; border:1px solid var(--line); border-radius:10px; padding:8px; background:var(--bg); color:var(--text); }
+    details summary { cursor:pointer; color:var(--muted); font-size:14px; }
+    kbd { background:var(--accent-soft); color:var(--accent); border-radius:6px; padding:0 6px; font-family:inherit; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">‹ 回作品集</a>
+  <h1>👆 點一下選整句</h1>
+  <p class="lead">iPhone 上拖選字的游標很難對準。開啟這個小工具後，<b>點一下句子裡任何一個字</b>，就會從上一個標點選到下一個標點，並自動複製。</p>
+
+  <div class="card">
+    <h2>① 先在這頁試用看看</h2>
+    <button class="btn" id="try">開始試用</button>
+    <p class="note">開啟後點下面任何一句。底下的工具列可以「多一句」往前、往後加長，也可以切到「短句模式」（遇到逗號就斷句）。</p>
+    <div class="demo" style="margin-top:14px">
+      <p>此道易知不易行，行之須是有恆心。</p>
+      <p>蒸融關脈變筋骨，處處光明一片春。</p>
+      <p>借問真人何處來？從前元是個中人。</p>
+      <p>他說：「今天天氣很好。」我們出門走走吧！</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>② 裝到 Safari，所有網頁都能用</h2>
+    <ol>
+      <li>按下面的按鈕，<b>複製工具程式碼</b>。<button class="btn" id="copy">複製程式碼</button><span class="note" id="copied"></span></li>
+      <li>在 Safari 隨便開一個網頁（這頁也可以），按下方 <kbd>分享</kbd> →「<b>加入書籤</b>」，名稱改成 <b>選整句</b>，按「儲存」。</li>
+      <li>按 Safari 下方的 <kbd>書籤</kbd>（打開的書本圖示）→ 右下角「<b>編輯</b>」→ 點剛剛的「選整句」。</li>
+      <li>把網址欄的內容<b>整個刪掉</b>，長按 →「<b>貼上</b>」剛剛複製的程式碼 → 「完成」。</li>
+    </ol>
+    <details><summary>複製按鈕沒反應？點這裡手動複製</summary>
+      <p class="note" style="margin:6px 0">點一下框框會全選，再按「拷貝」。</p>
+      <textarea id="code" readonly></textarea>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>③ 平常怎麼用</h2>
+    <ol>
+      <li>在想選字的網頁，點<b>網址列</b>，打「<b>選整句</b>」，在建議清單點那個書籤。（或從書籤清單點它）</li>
+      <li>底下出現黑色工具列，就可以<b>點句子</b>，點到的那句會選取並複製好，直接去別的地方貼上。</li>
+      <li>開著工具時，點到連結不會跳頁。用完按 <kbd>✕</kbd>，或再執行一次書籤就會關掉。</li>
+      <li>手指<b>按住不放</b>還是會用 iPhone 原本的選字，可以「查詢」「翻譯」。</li>
+    </ol>
+    <p class="note">只能在 Safari 網頁裡用。Apple 圖書、LINE、一般 App 裡的文字不行。</p>
+  </div>
+</div>
+
+<script type="text/plain" id="ss-src">(function(){
+if(window.__ss){window.__ss.off();return;}
+var D=document,W=window,SEP='\u0000';
+var LONG='。！？；!?;…\u0000',SHORT='，、：,:';
+var CLOSE=/[」』”’）)》〉】\]"']/;
+var mode='long',T='',N=[],S=-1,E=-1,last=null,t0=null,lastTouch=0,bc=new Map();
+function isB(i){var c=T[i];if(c===undefined)return true;if(LONG.indexOf(c)>=0)return true;if(mode==='short'&&SHORT.indexOf(c)>=0)return true;if(c==='.'){if(/(^|[\s.])[A-Za-z]$/.test(T.slice(Math.max(0,i-2),i)))return false;var n=T[i+1];return n===undefined||/\s/.test(n)||n===SEP;}return false;}
+function ws(c){return c===SEP||/\s/.test(c);}
+function blockOf(el){var o=el;if(bc.has(o))return bc.get(o);var b=D.body;while(el&&el!==D.body){var d=getComputedStyle(el).display;if(!/^inline|^ruby|^contents/.test(d)){b=el;break;}el=el.parentElement;}bc.set(o,b);return b;}
+function build(){T='';N=[];bc=new Map();var lb=null;
+var w=D.createTreeWalker(D.body,5,{acceptNode:function(n){if(n.nodeType===1){if(n===host||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|SELECT|svg)$/i.test(n.nodeName))return 2;return n.nodeName==='BR'?1:3;}return 1;}});
+var n;while((n=w.nextNode())){if(n.nodeType===1){T+=SEP;continue;}var b=blockOf(n.parentNode);if(lb&&b!==lb)T+=SEP;lb=b;N.push({n:n,s:T.length});T+=n.data;}}
+function at(i,end){var lo=0,hi=N.length-1,k=0;while(lo<=hi){var m=(lo+hi)>>1;if(end?N[m].s<i:N[m].s<=i){k=m;lo=m+1;}else hi=m-1;}var x=N[k];return{n:x.n,o:Math.max(0,Math.min(x.n.data.length,i-x.s))};}
+function sStart(i){while(i>0&&!isB(i-1))i--;while(i<T.length&&(ws(T[i])||CLOSE.test(T[i])))i++;return i;}
+function sEnd(i){var j=i;while(j<T.length&&!isB(j))j++;if(j<T.length&&T[j]!==SEP){j++;while(j<T.length&&T[j]!==SEP&&(isB(j)||CLOSE.test(T[j])))j++;}while(j>i&&ws(T[j-1]))j--;return j;}
+function charHit(i,x,y){if(i<0||i>=T.length||T[i]===SEP)return false;var a=at(i,false),r=D.createRange();try{r.setStart(a.n,a.o);r.setEnd(a.n,Math.min(a.o+1,a.n.data.length));}catch(e){return false;}var q=r.getBoundingClientRect();return x>=q.left-1&&x<=q.right+1&&y>=q.top-1&&y<=q.bottom+1;}
+function caret(x,y){var node,off;if(D.caretRangeFromPoint){var r=D.caretRangeFromPoint(x,y);if(r){node=r.startContainer;off=r.startOffset;}}else if(D.caretPositionFromPoint){var p=D.caretPositionFromPoint(x,y);if(p){node=p.offsetNode;off=p.offset;}}if(!node||node.nodeType!==3)return null;return{node:node,off:off};}
+function idxOf(c){for(var k=0;k<N.length;k++)if(N[k].n===c.node)return N[k].s+c.off;return -1;}
+function pick(x,y){var c=caret(x,y);if(!c)return;last=c;build();var i=idxOf(c);if(i<0)return;if(x!=null&&!charHit(i,x,y)&&charHit(i-1,x,y))i--;if(i>=T.length||T[i]===SEP)i--;if(i<0)return;S=sStart(i);E=sEnd(i);if(E<=S){S=sStart(i+1);E=sEnd(i+1);}if(E>S)apply();}
+function repick(){if(!last||!last.node.isConnected)return;build();var i=idxOf(last);if(i<0)return;if(i>=T.length||T[i]===SEP)i--;S=sStart(i);E=sEnd(i);if(E>S)apply();}
+function more(dir){if(S<0)return;if(dir>0){var k=E;while(k<T.length&&(ws(T[k])||CLOSE.test(T[k])))k++;if(k>=T.length)return;E=sEnd(k);}else{var k2=S-1;while(k2>=0&&ws(T[k2]))k2--;if(k2<0)return;S=sStart(k2);}apply();}
+function apply(){var a=at(S,false),b=at(E,true),r=D.createRange();r.setStart(a.n,a.o);r.setEnd(b.n,b.o);var sel=W.getSelection();sel.removeAllRanges();sel.addRange(r);var txt=T.slice(S,E).split(SEP).join('\n');cur=txt;pv.textContent=txt;copy(txt);}
+var cur='';
+function msg(m){st.textContent=m;}
+function fb(){try{msg(D.execCommand('copy')?'已複製 '+cur.length+' 字':'已選取，可按系統的「拷貝」');}catch(e){msg('已選取');}}
+function copy(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){msg('已複製 '+t.length+' 字 ✓');},fb);return;}}catch(e){}fb();}
+function inBar(t){return t===host||(host&&host.contains(t));}
+function ts(e){if(e.touches.length>1||inBar(e.target)){t0=null;return;}var t=e.touches[0];t0={x:t.clientX,y:t.clientY,t:Date.now()};}
+function tm(e){if(!t0)return;var t=e.touches[0];if(Math.abs(t.clientX-t0.x)>10||Math.abs(t.clientY-t0.y)>10)t0=null;}
+function te(e){if(!t0)return;var t=e.changedTouches[0],ok=Date.now()-t0.t<450;t0=null;if(!ok)return;e.preventDefault();lastTouch=Date.now();pick(t.clientX,t.clientY);}
+function ck(e){if(inBar(e.target))return;e.preventDefault();e.stopPropagation();if(Date.now()-lastTouch<800)return;pick(e.clientX,e.clientY);}
+var host=D.createElement('div');host.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483647;';
+var sh=host.attachShadow({mode:'open'});
+sh.innerHTML='<style>*{box-sizing:border-box;font-family:-apple-system,"PingFang TC",sans-serif}.b{margin:0 8px calc(8px + env(safe-area-inset-bottom));background:rgba(28,28,30,.96);color:#fff;border-radius:18px;padding:10px 12px 12px;box-shadow:0 6px 30px rgba(0,0,0,.4);-webkit-user-select:none;user-select:none}.st{font-size:13px;color:#8fd3b9;margin-bottom:4px}.pv{font-size:15px;line-height:1.45;max-height:4.4em;overflow:auto;color:#eee;margin-bottom:10px;-webkit-user-select:text;user-select:text}.r{display:flex;gap:6px}button{flex:1;font-size:15px;padding:11px 0;border:0;border-radius:11px;background:#3a3a3c;color:#fff}button:active{background:#5a5a5e}.x{flex:.6;background:#5c2b2b}</style><div class="b"><div class="st">點一下任何句子，就會整句選起來並複製</div><div class="pv"></div><div class="r"><button data-a="p">◀ 多一句</button><button data-a="n">多一句 ▶</button><button data-a="m">整句模式</button><button data-a="s">分享</button><button data-a="x" class="x">✕</button></div></div>';
+var st=sh.querySelector('.st'),pv=sh.querySelector('.pv'),mb=sh.querySelector('[data-a=m]');
+if(!navigator.share)sh.querySelector('[data-a=s]').style.display='none';
+sh.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(!a)return;
+if(a==='p')more(-1);else if(a==='n')more(1);
+else if(a==='m'){mode=mode==='long'?'short':'long';mb.textContent=mode==='long'?'整句模式':'短句模式';repick();}
+else if(a==='s'){if(cur)navigator.share({text:cur}).catch(function(){});}
+else if(a==='x')off();});
+var o={capture:true,passive:false};
+D.addEventListener('touchstart',ts,o);D.addEventListener('touchmove',tm,o);D.addEventListener('touchend',te,o);D.addEventListener('click',ck,true);
+D.body.appendChild(host);
+function off(){D.removeEventListener('touchstart',ts,o);D.removeEventListener('touchmove',tm,o);D.removeEventListener('touchend',te,o);D.removeEventListener('click',ck,true);host.remove();delete W.__ss;}
+W.__ss={off:off};
+})();</script>
+<script>
+  var src = document.getElementById('ss-src').textContent;
+  var bm = 'javascript:' + encodeURIComponent(src);
+  var ta = document.getElementById('code');
+  ta.value = bm;
+  ta.addEventListener('focus', function(){ ta.select(); ta.setSelectionRange(0, bm.length); });
+  document.getElementById('try').addEventListener('click', function(){ new Function(src)(); });
+  document.getElementById('copy').addEventListener('click', function(){
+    var done = function(){ document.getElementById('copied').textContent = '✓ 已複製，接著做第 2 步'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(bm).then(done, function(){ ta.focus(); document.execCommand('copy') && done(); });
+    } else { ta.focus(); document.execCommand('copy') && done(); }
+  });
+</script>
+<script>window.goatcounter = { path: location.pathname || '/' };</script>
+<script data-goatcounter="https://asiamild.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
